@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | Appointments</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <h2>Appointment Requests</h2>
+  <div id="appointmentsList"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+    import "https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBV1W7K4p_BrVHHU1niehFZnlmSzO_b3uU",
+      authDomain: "e-medical-clinic.firebaseapp.com",
+      projectId: "e-medical-clinic",
+      storageBucket: "e-medical-clinic.firebasestorage.app",
+      messagingSenderId: "598850570443",
+      appId: "1:598850570443:web:4233ed1a182002a644334e"
+    };
+    initializeApp(firebaseConfig);
+  </script>
+
+  <script type="module">
+    import { getDatabase, ref, onValue, remove } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js";
+
+    const db = getDatabase();
+    const appointmentsRef = ref(db, 'appointments');
+    const listDiv = document.getElementById("appointmentsList");
+
+    onValue(appointmentsRef, (snapshot) => {
+      const data = snapshot.val();
+      listDiv.innerHTML = "";
+
+      if (data) {
+        Object.keys(data).forEach(key => {
+          const item = document.createElement("div");
+          item.innerHTML = `
+            <strong>${data[key].name}</strong> (${data[key].email})<br>
+            ${data[key].message}<br>
+            <small>${data[key].date}</small><br>
+            <button data-id="${key}">Delete</button>
+          `;
+          listDiv.appendChild(item);
+
+          // Delete handler
+          item.querySelector('button').addEventListener('click', () => {
+            const delRef = ref(db, 'appointments/' + key);
+            remove(delRef);
+          });
+        });
+      } else {
+        listDiv.textContent = "No appointment requests yet.";
+      }
+    });
+  </script>
+</body>
+</html>

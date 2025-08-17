@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health 3E Medical Hospital | Contact</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header>
+    <nav>
+      <img src="images/logo.png" alt="Health 3E Logo" width="60" />
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="contact">
+    <h1>Contact / Appointment</h1>
+    <form id="appointmentForm">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="message">Message / Appointment Request:</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2024 Health 3E Medical Hospital. All rights reserved.</p>
+  </footer>
+
+  <!-- Firebase SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+    import "https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js";
+    const firebaseConfig = {
+      apiKey: "AIzaSyBV1W7K4p_BrVHHU1niehFZnlmSzO_b3uU",
+      authDomain: "e-medical-clinic.firebaseapp.com",
+      projectId: "e-medical-clinic",
+      storageBucket: "e-medical-clinic.firebasestorage.app",
+      messagingSenderId: "598850570443",
+      appId: "1:598850570443:web:4233ed1a182002a644334e",
+    };
+    initializeApp(firebaseConfig);
+  </script>
+  <script src="js/script.js" type="module"></script>
+</body>
+</html>

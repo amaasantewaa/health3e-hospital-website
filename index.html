@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health 3E Medical Hospital | Home</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header>
+    <nav>
+      <img src="images/logo.png" alt="Health 3E Logo" width="60" />
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <h1>Welcome to Health 3E Medical Hospital</h1>
+    <p>Your health is our top priority. Providing quality healthcare services with compassion.</p>
+  </section>
+
+  <section id="intro">
+    <h2>About Our Hospital</h2>
+    <p>
+      Health 3E Medical Hospital is a trusted health institution offering a wide range of
+      medical services with a dedicated team of professionals.
+    </p>
+  </section>
+
+  <section id="news">
+    <h2>Latest Health News</h2>
+    <div id="newsContainer">Loading news...</div>
+  </section>
+
+  <!-- Firebase Config + SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-analytics.js";
+    import "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+    import "https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBV1W7K4p_BrVHHU1niehFZnlmSzO_b3uU",
+      authDomain: "e-medical-clinic.firebaseapp.com",
+      projectId: "e-medical-clinic",
+      storageBucket: "e-medical-clinic.firebasestorage.app",
+      messagingSenderId: "598850570443",
+      appId: "1:598850570443:web:4233ed1a182002a644334e",
+      measurementId: "G-RW1M7N6T9S"
+    };
+
+    initializeApp(firebaseConfig);
+    getAnalytics();
+  </script>
+
+  <script src="js/script.js" type="module"></script>
+</body>
+</html>
